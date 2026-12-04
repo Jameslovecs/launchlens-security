@@ -57,7 +57,7 @@ Errors return `{ "error": "..." }` with an appropriate HTTP status. Partial upst
 
 ## Troubleshooting
 
-- **GitHub allowance exhausted:** retry later or upload a lockfile. No token is required or accepted by the public interface.
+- **GitHub allowance exhausted:** a common-path fallback runs automatically, with narrower coverage stated in the report. Upload a lockfile if no common files are readable. No token is required or accepted by the public interface.
 - **No supported files:** the repo may contain a language or manifest format outside v1 coverage. Consult the report's scope.
 - **OSV unavailable:** dependency checks are skipped, with an explicit warning. Retry later.
 - **Target HTTP 403/429:** the target may block automated requests. No security verdict is generated for the error page.

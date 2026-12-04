@@ -17,7 +17,7 @@ The app uses the Next App Router API through Vinext, Vite, and Cloudflare Worker
 5. Read raw files at the immutable commit. No install, clone hooks, shell commands, or execution.
 6. Run source heuristics and extract exact package versions. Query OSV.
 
-The public beta uses two GitHub API calls per repository scan, plus raw file reads. Anonymous GitHub quotas are shared at the hosting egress; reports explain partial file failures and the UI offers lockfile upload as a fallback. Monorepos are sampled, not exhaustively scanned. A very large tree can be rejected instead of returning a misleading result.
+The public beta uses two GitHub API calls per repository scan, plus raw file reads. Anonymous GitHub quotas are shared at the hosting egress. If tree discovery fails, the scanner reads 18 known root/configuration paths through raw.githubusercontent.com. These fallback reads use a resolved commit if available, otherwise HEAD; coverage explicitly warns that HEAD can change during the scan. Missing common paths are not treated as vulnerabilities. Lockfile upload remains available. Monorepos are sampled, not exhaustively scanned. A very large tree can be rejected instead of returning a misleading result.
 
 ### Lockfile
 

@@ -8,7 +8,7 @@ LaunchLens is a working, free public beta for developers who want a practical fi
 
 ## What works
 
-- **Public GitHub repositories:** inspect a prioritized sample of source/configuration files at a pinned commit, flag risky patterns, and audit supported dependency files.
+- **Public GitHub repositories:** inspect a prioritized sample of source/configuration files at a pinned commit when tree discovery is available, flag risky patterns, and audit supported dependency files.
 - **Public websites:** inspect HTTPS, HSTS, CSP, framing protection, MIME sniffing, referrer policy, cookie attributes, and public CORS using bounded passive requests.
 - **Dependency files:** upload npm package-lock.json / npm-shrinkwrap.json or exact Python requirements pins and check them against OSV.
 - **Actionable reports:** evidence, confidence labels, remediation, source/advisory links, severity filtering, search, and explicit coverage limits.
@@ -34,7 +34,7 @@ npm run build
 
 This is **not a penetration test or security certification**. Source rules are heuristics, version matches do not establish runtime exploitability, and missing headers do not prove an exploitable application vulnerability. Findings are not auto-applied.
 
-A repo scan checks up to 18 prioritized files (750 KB each, 2 MB combined). Dependency checks cover up to 200 unique exact versions. Up to ten advisory records are enriched; all matched packages retain advisory links. Website scans inspect a single URL and at most three redirects. Upstream errors and truncation are reported rather than silently treated as a pass.
+If the shared GitHub API allowance is exhausted, repository scans fall back to 18 common paths on HEAD; the report explicitly identifies this narrower, unpinned coverage. A repo scan checks up to 18 prioritized files (750 KB each, 2 MB combined). Dependency checks cover up to 200 unique exact versions. Up to ten advisory records are enriched; all matched packages retain advisory links. Website scans inspect a single URL and at most three redirects. Upstream errors and truncation are reported rather than silently treated as a pass.
 
 Private repos, unsupported lockfiles, full-codebase/data-flow analysis, authenticated routes, cloud/IAM analysis, exploit validation, automated PRs, scheduled scans, billing, and team accounts are **not implemented**. This release is intentionally small enough to understand and audit.
 

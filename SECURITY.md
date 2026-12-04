@@ -13,7 +13,7 @@ Use [GitHub private vulnerability reporting](https://github.com/Jameslovecs/laun
 - Website inputs require HTTP(S) public DNS hostnames, default ports, and no embedded credentials, query strings, or fragments. IPv4/IPv6 literals, common internal names, and unsafe redirects are rejected.
 - Cloudflare DNS-over-HTTPS resolves A and AAAA records before each website request. Any private or reserved address causes rejection. Redirects are followed manually, with validation at every hop.
 - No cookies, authorization headers, or user credentials are forwarded to targets. Website response bodies are canceled; only response headers are analyzed.
-- GitHub source reads are pinned to the commit used for the tree inventory. Only official GitHub/raw GitHub and OSV endpoints are used for source/dependency scans.
+- GitHub source reads are pinned to the commit used for the tree inventory when available. If discovery fails, a bounded common-path fallback uses the resolved commit or unpinned HEAD, explicitly identified in the report. Only official GitHub/raw GitHub and OSV endpoints are used for source/dependency scans.
 - Credential-like values and cookie names/values are omitted from findings. Matched secrets are never validated against a provider.
 - Cross-origin browser API requests are rejected. Eight requests per client IP per ten minutes are allowed **per isolate**, with bounded in-memory accounting. This is best-effort abuse friction, not a distributed quota or billing control.
 - Production response headers include HSTS, framing denial, nosniff, referrer policy, and a CSP. The CSP currently permits inline scripts/styles for framework hydration; it is not a nonce-based strict CSP.
