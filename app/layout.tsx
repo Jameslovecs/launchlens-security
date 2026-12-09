@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LaunchLens — Security before you ship",
-  description: "Free, evidence-first security checks for public GitHub repositories, websites, and dependency lockfiles. Find risks, inspect the evidence, and export a practical report.",
+  title: "LaunchLens · Security scanner",
+  description: "Free security checks for public GitHub repositories, websites, and dependency lockfiles. Find risks, inspect the evidence, and export a practical report.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
