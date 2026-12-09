@@ -27,6 +27,16 @@ test('invalid and unsupported dependency documents fail',()=>{assert.throws(()=>
 test('source credentials are redacted from report evidence',()=>{const secret='gh'+'p_'+'A'.repeat(36);const findings=scanSource('server.js',`const key = '${secret}';`);assert.equal(findings.length,1);assert.ok(!JSON.stringify(findings).includes(secret));assert.equal(findings[0].confidence,'needs review')});
 test('source heuristics distinguish review from observed overrides',()=>{const fs=scanSource('server.js','const tls = {rejectUnauthorized: false};\nview.innerHTML = input;');assert.equal(fs.length,2);assert.equal(fs[0].severity,'high');assert.equal(fs[1].confidence,'needs review')});
 test('commented examples do not produce operational pattern matches',()=>assert.equal(scanSource('x.py','# verify=False\nprint("hello")').length,0));
+test('RSA padding rule ignores a detection regex and constant import',()=>{
+ const source='const rule = /RSA_PKCS1_PADDING/;\nimport { RSA_PKCS1_PADDING } from "node:constants";';
+ assert.equal(scanSource('rules.js',source).length,0);
+});
+test('RSA padding rule still detects explicit padding options',()=>{
+ for(const source of ['privateDecrypt({key, padding: constants.RSA_PKCS1_PADDING}, input)','privateDecrypt({key, "padding": RSA_PKCS1_PADDING}, input)','privateDecrypt({key, padding: crypto.constants.RSA_PKCS1_PADDING}, input)']){
+  assert.ok(scanSource('crypto.js',source).some(f=>f.id==='rsa-v15-crypto.js'));
+ }
+ assert.equal(scanSource('crypto.js','privateDecrypt({key, padding: constants.RSA_PKCS1_OAEP_PADDING}, input)').length,0);
+});
 test('prioritizes auth and dependencies while ignoring vendor content',()=>{assert.equal(sourcePriority('node_modules/a/index.js'),-1);assert.ok(sourcePriority('app/api/auth/route.ts')>sourcePriority('tests/example.test.ts'));assert.ok(sourcePriority('package-lock.json')>sourcePriority('app/page.tsx'))});
 test('HTML missing headers produces bounded configuration findings',()=>{const r=analyzeHeaders(new Headers({'content-type':'text/html'}),new URL('https://example.com'),200);assert.ok(r.findings.some(f=>f.id==='csp'));assert.ok(r.findings.some(f=>f.id==='hsts'));assert.ok(r.checks.some(c=>c.name==='Cookie attributes'&&c.status==='skipped'))});
 test('secure response headers pass relevant checks',()=>{const r=analyzeHeaders(new Headers({'content-type':'text/html','strict-transport-security':'max-age=31536000','content-security-policy':"default-src 'self'; frame-ancestors 'none'",'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}),new URL('https://example.com'),200);assert.equal(r.findings.length,0)});
